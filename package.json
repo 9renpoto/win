@@ -44,7 +44,7 @@
     "svelte-check": "^4.7.9",
     "typescript": "^6.0.0",
     "vite": "^8.4.2",
-    "wrangler": "^4.171.0",
+    "wrangler": "^4.172.1",
     "textlint": "^16.1.4",
     "textlint-filter-rule-comments": "^1.2.2",
     "textlint-rule-incremental-headers": "^0.2.0",
