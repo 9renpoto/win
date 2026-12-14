@@ -11,6 +11,7 @@
       "**",
       "!!**/node_modules",
       "!!**/.svelte-kit",
+      "!!**/.cloudflare",
       "!!**/.wrangler",
       "!!**/coverage",
       "!!**/playwright-report",

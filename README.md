@@ -117,7 +117,7 @@ See the [migration plan](docs/sveltekit-cloudflare-migration.md) for feature
 coverage, architecture, and remaining release work. Likes and /api/likes are
 currently absent. Existing counts and search indexes will not be copied.
 
-The build generates Cloudflare Workers output using wrangler.jsonc. Production
+The build generates Cloudflare Workers output using cloudflare.config.ts. Production
 bindings, deployment, domain cutover, and live service verification remain
 separate work. The deployment command is:
 

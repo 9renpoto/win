@@ -9,6 +9,7 @@ extend-exclude = [
   "package-lock.json",
   "node_modules/**",
   ".svelte-kit/**",
+  ".cloudflare/**",
   ".wrangler/**",
   "coverage/**",
   "test-results/**",

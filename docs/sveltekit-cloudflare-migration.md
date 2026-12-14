@@ -66,7 +66,7 @@ removed; development uses host tools. Dependabot checks npm and GitHub Actions
 weekly, groups compatible textlint updates, and keeps major updates separate.
 
 The Cloudflare adapter is configured in vite.config.ts and Workers output in
-wrangler.jsonc. No database binding is needed for the current milestone.
+cloudflare.config.ts. No database binding is needed for the current milestone.
 Generated framework output is not edited.
 
 Private runtime variables are defined in src/env.ts and read in server code.
@@ -184,7 +184,7 @@ Dev Container の設定、Dockerfile、global install を廃止し、ホスト�
 Dependabot は npm と GitHub Actions を週次で確認し、textlint の minor・patch 更新をまとめます。
 major 更新は個別に確認します。
 
-Cloudflare 向け adapter と Wrangler 設定を用意します。
+Cloudflare 向け adapter と cloudflare.config.ts を用意します。
 現段階ではデータベース binding は不要です。Algolia admin key は同期用の環境に置き、
 ブラウザーへは検索用設定だけを渡します。GA4 は開発中には送信しません。
 

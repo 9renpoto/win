@@ -20,7 +20,7 @@
     "test:coverage": "node scripts/test-coverage.ts",
     "test:browser": "node scripts/run-browser-tests.ts",
     "algolia:sync": "node scripts/sync_algolia_index.ts",
-    "deploy": "npm run build && wrangler deploy",
+    "deploy": "npm run build && cf deploy --prebuilt",
     "precheck": "npm run content:generate",
     "pretest:coverage": "npm run content:generate",
     "pretest:browser": "npm run build",
@@ -38,13 +38,11 @@
     "@sveltejs/vite-plugin-svelte": "^7.3.3",
     "@types/jsdom": "^30.0.0",
     "@types/node": "^26.6.11",
+    "cf": "^1.1.0",
     "jsdom": "^31.0.1",
     "playwright": "^1.65.2",
     "svelte": "^5.60.2",
     "svelte-check": "^4.7.9",
-    "typescript": "^6.0.0",
-    "vite": "^8.4.2",
-    "wrangler": "^4.172.1",
     "textlint": "^16.1.4",
     "textlint-filter-rule-comments": "^1.2.2",
     "textlint-rule-incremental-headers": "^0.2.0",
@@ -62,6 +60,8 @@
     "textlint-rule-no-mix-dearu-desumasu": "^6.0.4",
     "textlint-rule-no-nfd": "^2.0.2",
     "textlint-rule-preset-ja-spacing": "^3.1.0",
-    "textlint-rule-preset-jtf-style": "^3.1.0"
+    "textlint-rule-preset-jtf-style": "^3.1.0",
+    "typescript": "^6.0.0",
+    "vite": "^8.4.2"
   }
 }
