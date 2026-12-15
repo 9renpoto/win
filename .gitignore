@@ -2,6 +2,7 @@ node_modules
 coverage
 .mise.local.toml
 .svelte-kit
+.cloudflare
 .wrangler
 src/lib/server/generated/
 playwright-report/

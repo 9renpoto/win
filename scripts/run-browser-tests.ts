@@ -1,5 +1,11 @@
-import { type ChildProcess, spawn } from "node:child_process";
-import { createWriteStream, mkdirSync } from "node:fs";
+import { type ChildProcess, spawn, spawnSync } from "node:child_process";
+import {
+  createWriteStream,
+  existsSync,
+  mkdirSync,
+  renameSync,
+  rmSync,
+} from "node:fs";
 import { delimiter, dirname } from "node:path";
 import { setTimeout } from "node:timers/promises";
 import { stripVTControlCharacters } from "node:util";
@@ -8,6 +14,16 @@ import { stripVTControlCharacters } from "node:util";
 mkdirSync("test-results", { recursive: true });
 const baseURL = "http://127.0.0.1:5175";
 const configuredURL = "http://127.0.0.1:4175";
+const outputDir = ".cloudflare/output";
+const backupDir = ".cloudflare/output.pre-browser-test";
+const previewEnv: NodeJS.ProcessEnv = {
+  ALGOLIA_APP_ID: "LOCALTEST",
+  ALGOLIA_SEARCH_API_KEY: "browser-test-search-only-key",
+  ALGOLIA_INDEX_NAME: "local-test",
+  ALGOLIA_ADMIN_API_KEY: "browser-test-admin-key-must-stay-private",
+  GA4_MEASUREMENT_ID: "G-LOCALTEST",
+};
+let backedUp = false;
 const children: ChildProcess[] = [];
 const listening = new WeakSet<ChildProcess>();
 const logs: ReturnType<typeof createWriteStream>[] = [];
@@ -90,19 +106,34 @@ async function stop(child: ChildProcess) {
   }
 }
 try {
+  if (existsSync(backupDir)) {
+    rmSync(backupDir, { recursive: true, force: true });
+  }
+  if (existsSync(outputDir)) {
+    renameSync(outputDir, backupDir);
+    backedUp = true;
+  }
+  const previewBuild = spawnSync(
+    process.execPath,
+    ["node_modules/vite/bin/vite.js", "build"],
+    {
+      env: { ...environment, ...previewEnv },
+      encoding: "utf8",
+    },
+  );
+  if (previewBuild.error) throw previewBuild.error;
+  if (previewBuild.status !== 0) {
+    throw new Error(
+      `Preview build failed (${previewBuild.status}):\n${previewBuild.stdout}\n${previewBuild.stderr}`,
+    );
+  }
   const dev = server("development", ["--port", "5175"], {
     ALGOLIA_APP_ID: "",
     ALGOLIA_SEARCH_API_KEY: "",
     ALGOLIA_INDEX_NAME: "",
     GA4_MEASUREMENT_ID: "",
   });
-  const preview = server("preview", ["preview", "--port", "4175"], {
-    ALGOLIA_APP_ID: "LOCALTEST",
-    ALGOLIA_SEARCH_API_KEY: "browser-test-search-only-key",
-    ALGOLIA_INDEX_NAME: "local-test",
-    ALGOLIA_ADMIN_API_KEY: "browser-test-admin-key-must-stay-private",
-    GA4_MEASUREMENT_ID: "G-LOCALTEST",
-  });
+  const preview = server("preview", ["preview", "--port", "4175"], previewEnv);
   await Promise.all([ready(dev, baseURL), ready(preview, configuredURL)]);
   const runner = spawn(
     process.execPath,
@@ -129,4 +160,8 @@ try {
 } finally {
   await Promise.all(children.map(stop));
   for (const log of logs) log.end();
+  rmSync(outputDir, { recursive: true, force: true });
+  if (backedUp && existsSync(backupDir)) {
+    renameSync(backupDir, outputDir);
+  }
 }
