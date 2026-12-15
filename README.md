@@ -125,6 +125,11 @@ separate work. The deployment command is:
 npm run deploy
 ```
 
+For Cloudflare Workers Builds, use `npx cf build` (or `npm run build`) as the build
+command, `npx cf deploy --prebuilt` for production deployments, and
+`npx cf previews deploy` (without `--prebuilt`, so preview builds set
+`CLOUDFLARE_PREVIEW_BUILD=true`) for non-production preview branches.
+
 <details>
 <summary>日本語</summary>
 
@@ -232,5 +237,9 @@ admin key を Secret に設定します。
 いいね UI と /api/likes は未実装です。既存のいいね数・検索 index の移行は不要です。
 Cloudflare 向けのビルド設定は用意していますが、実際のデプロイ、
 独自ドメイン切り替え、外部サービスの本番確認は別途行います。
+
+Cloudflare Workers Builds では、ビルドコマンドに `npx cf build`（または `npm run build`）、
+本番デプロイに `npx cf deploy --prebuilt`、非本番プレビューに `npx cf previews deploy`
+（プレビュー用ビルドコンテキストを付与するため `--prebuilt` なし）を使用します。
 
 </details>
